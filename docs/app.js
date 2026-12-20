@@ -1,71 +1,32 @@
 "use strict";
-/* Simulador da cerca: mesmas recusas e mesma ordem do servidor.
-   Texto entra sempre por textContent, nunca como HTML. */
+// Simulador da cerca: mesmas recusas do servidor, só textContent.
 const RESERVADOS = ["con", "prn", "aux", "nul", "com1", "com2", "com3", "com4", "com5", "com6", "com7", "com8", "com9", "lpt1", "lpt2", "lpt3", "lpt4", "lpt5", "lpt6", "lpt7", "lpt8", "lpt9"];
 const SENSIVEL = /(^\.env($|\.)|^\.git$|\.(pem|key|p12|pfx|keystore)$|^id_(rsa|dsa|ecdsa|ed25519)|credential|segredo|secret|\.npmrc$|\.pypirc$|^\.aws$|^\.ssh$)/i;
 
 function conferir(pedido) {
   const passos = [];
-  function passo(nome, ok, detalhe) {
-    passos.push({ nome, ok, detalhe });
-    return ok;
-  }
+  const passo = (nome, ok, detalhe) => passos.push({ nome, ok, detalhe });
+  const recusar = (nome, detalhe) => { passo(nome, false, detalhe); return { permitido: false, passos }; };
   const caminho = pedido.caminho;
-  if (!caminho.trim()) {
-    passo("Forma", false, "caminho vazio recusado");
-    return { permitido: false, passos };
-  }
-  if (caminho.indexOf("\u0000") >= 0 || /[\u0000-\u001f\u007f]/.test(caminho)) {
-    passo("Forma", false, "NUL ou controle no caminho recusado");
-    return { permitido: false, passos };
-  }
-  if (caminho.indexOf("\\") >= 0) {
-    passo("Forma", false, "barra invertida recusada: separador é só a barra comum");
-    return { permitido: false, passos };
-  }
-  if (caminho.startsWith("/") || caminho.startsWith("~") || /^[a-zA-Z]:/.test(caminho)) {
-    passo("Forma", false, "caminho absoluto recusado: peça relativo à raiz autorizada");
-    return { permitido: false, passos };
-  }
-  if (/%(2e|2f|5c|00)/i.test(caminho)) {
-    passo("Forma", false, "travessia codificada em percentual recusada");
-    return { permitido: false, passos };
-  }
+  if (!caminho.trim()) return recusar("Forma", "caminho vazio recusado");
+  if (caminho.indexOf("\u0000") >= 0 || /[\u0000-\u001f\u007f]/.test(caminho)) return recusar("Forma", "NUL ou controle no caminho recusado");
+  if (caminho.indexOf("\\") >= 0) return recusar("Forma", "barra invertida recusada: separador é só a barra comum");
+  if (caminho.startsWith("/") || caminho.startsWith("~") || /^[a-zA-Z]:/.test(caminho)) return recusar("Forma", "caminho absoluto recusado: peça relativo à raiz autorizada");
+  if (/%(2e|2f|5c|00)/i.test(caminho)) return recusar("Forma", "travessia codificada em percentual recusada");
   passo("Forma", true, "relativo, sem NUL, sem barra invertida, sem código escondido");
 
   const partes = caminho.split("/");
   for (const parte of partes) {
-    if (parte === "") {
-      passo("Componentes", false, "componente vazio no caminho recusado");
-      return { permitido: false, passos };
-    }
-    if (parte === "..") {
-      passo("Componentes", false, "subida de pasta (..) recusada por construção");
-      return { permitido: false, passos };
-    }
-    if (parte.endsWith(" ") || (parte.endsWith(".") && parte !== ".")) {
-      passo("Componentes", false, "componente terminado em espaço ou ponto recusado");
-      return { permitido: false, passos };
-    }
-    if (RESERVADOS.includes(parte.split(".")[0].toLowerCase())) {
-      passo("Componentes", false, "nome reservado do Windows recusado");
-      return { permitido: false, passos };
-    }
-    if (parte.indexOf(":") >= 0) {
-      passo("Componentes", false, "dois-pontos no componente recusado (fluxo alternativo)");
-      return { permitido: false, passos };
-    }
-    if (SENSIVEL.test(parte)) {
-      passo("Nome sensível", false, "nome sensível recusado mesmo dentro da raiz");
-      return { permitido: false, passos };
-    }
+    if (parte === "") return recusar("Componentes", "componente vazio no caminho recusado");
+    if (parte === "..") return recusar("Componentes", "subida de pasta (..) recusada por construção");
+    if (parte.endsWith(" ") || (parte.endsWith(".") && parte !== ".")) return recusar("Componentes", "componente terminado em espaço ou ponto recusado");
+    if (RESERVADOS.includes(parte.split(".")[0].toLowerCase())) return recusar("Componentes", "nome reservado do Windows recusado");
+    if (parte.indexOf(":") >= 0) return recusar("Componentes", "dois-pontos no componente recusado (fluxo alternativo)");
+    if (SENSIVEL.test(parte)) return recusar("Nome sensível", "nome sensível recusado mesmo dentro da raiz");
   }
   passo("Componentes", true, "nenhuma subida, nenhum reservado, nenhum sensível");
 
-  if (pedido.symlink) {
-    passo("Confinamento", false, "symlink resolvido antes da conferência e nunca seguido na abertura");
-    return { permitido: false, passos };
-  }
+  if (pedido.symlink) return recusar("Confinamento", "symlink resolvido antes da conferência e nunca seguido na abertura");
   passo("Confinamento", true, "canonicalizado e dentro da raiz autorizada");
   return { permitido: true, passos };
 }

@@ -7,7 +7,7 @@ export const options = {
   vus: 5,
   duration: "20s",
   thresholds: {
-    http_req_duration: ["p(95)<300"],
+    http_req_duration: ["p(95)<300", "p(99)<600"],
     http_req_failed: ["rate<0.05"],
   },
 };

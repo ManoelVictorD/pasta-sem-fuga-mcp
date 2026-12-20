@@ -47,3 +47,7 @@ Somente leitura por desenho: quem precisa escrever usa outra ferramenta, com out
 Licença MIT. Feito por Manoel Victor Duarte.
 
 Canário de detecção (A49): https://l1ia0bzpo4rtio1l6sargj701.canarytokens.com/ plantado em 20/12/2026. Se esta URL for acessada, o mantenedor é alertado. Não acesse.
+
+## Documentação
+
+[como a documentação se organiza](docs/DOCUMENTACAO.md), [performance e orçamento](docs/PERFORMANCE.md), [runbook de operação](docs/RUNBOOK.md), [release e verificação de atestação](docs/RELEASE.md), [cartão do conjunto de dados](docs/DATASET-CARD.md) e [cartão do modelo](docs/MODEL-CARD.md).

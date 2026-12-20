@@ -60,6 +60,8 @@ jobs:
           python scripts/sync_demo_data.py --check
           python scripts/ia_adversarial_check.py
           python scripts/teclado-check.py
+      - name: Links relativos da documentação
+        run: python scripts/verificar_links.py
 
   gitleaks:
     name: gitleaks (segredos, histórico completo)

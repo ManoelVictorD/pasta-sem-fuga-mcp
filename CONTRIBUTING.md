@@ -8,3 +8,12 @@ Obrigado pelo interesse. Este projeto segue um padrão alto de segurança e qual
 4. Mudança na cerca exige teste novo de fuga ou de leitura legítima. Relaxar confinamento, symlink ou sensível não é aceito sem justificativa de ameaça escrita.
 5. Texto em português do Brasil, sem travessão. Nada de segredo real em código, teste ou documento.
 6. Pull request pequeno, com o motivo, o teste e o impacto no modelo de ameaças.
+
+## Mensagens de commit
+
+Conventional Commits em português: `feat:`, `fix:`, `docs:`,
+`test:`, `refactor:`, `chore:` e `perf:`, com escopo quando ajudar,
+por exemplo `fix(interface): foco visível no botão principal`.
+Mudança que quebra compatibilidade marca `!` e explica no corpo.
+Refatoração de comportamento existente nasce protegida por teste de
+caracterização que fixa o comportamento atual antes da mudança.
