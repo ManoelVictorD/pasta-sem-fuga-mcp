@@ -27,3 +27,44 @@ Nascimento em 20/12/2026. Numeração conferida contra o ROSTER oficial, na pass
 | ESP-21 | Dados/ML/IA Aplicada | PASSA | superfície de agente e MCP com testes adversariais de IA, saída de modelo tratada como não confiável e segunda verificação sobre evidência bruta |
 
 CodeQL em matriz com todas as linguagens presentes (`javascript-typescript`, `python`), `queries: security-extended` e categoria própria por linguagem, para nenhuma linguagem com código ficar sem SAST.
+
+## Práticas itemizadas ESP-08 a ESP-14 (baseline A127/A128, 2026-12-20)
+
+Veredito prática a prática, aplicável onde a superfície existe e N/A
+só por superfície inexistente, conferido ao vivo nesta passada.
+
+- ESP-08 Desktop: N/A, sem aplicativo desktop empacotado: superfície inexistente.
+- ESP-09 IoT/embarcado: N/A, sem firmware nem hardware: superfície inexistente.
+
+- ESP-10 Cloud/DevOps/SRE: sem servidor próprio nem nuvem paga; IaC,
+  multi-AZ, IAM, cofre de segredo de nuvem, drift e FinOps são N/A por
+  superfície inexistente (custo zero, GitHub Pages e Actions). SLO e
+  orçamento de erro em `docs/SLO.md`, rollback em `docs/ROLLBACK.md`,
+  entrega progressiva com canary de tráfego é N/A sem tráfego próprio:
+  a promoção é o merge com CI verde e o rollback é a release anterior.
+  Game day de resiliência é N/A sem serviço operado; a resiliência
+  provada é a recuperação pela release anterior.
+- ESP-11 Segurança ofensiva: superfície mapeada e ameaças em
+  `THREAT-MODEL.md` (leitura STRIDE por ativo e fronteira), classes
+  IDOR, corrida e exfiltração tratadas conforme a superfície abaixo,
+  red team do próprio produto registrado em `docs/TESTE-ADVERSARIO.md`
+  quando existe e purple team como validação de detecção pelo canário
+  A49 e pelos scanners bloqueantes do CI.
+- ESP-12 AppSec: OWASP SAMM como referência de maturidade; SCA com
+  ferramenta e gate nomeados no CI (Dependabot com cooldown, Socket,
+  Trivy e auditoria do ecossistema), DAST ZAP com `fail_action: true` e
+  `.zap/rules.tsv` só com header impossível no GitHub Pages, lockfile
+  íntegro conferido na instalação do CI, assinatura de artefato pela
+  atestação do workflow de release com SBOM. VEX é N/A sem advisory não
+  aplicável aberto; havendo um, o VEX nasce com ele. Análise de
+  alcançabilidade: CodeQL e Semgrep no código próprio; govulncheck é
+  N/A sem Go. Revisão obrigatória de pull request é N/A sem time: o
+  gate é o CI bloqueante com CODEOWNERS.
+- ESP-14 QA: pirâmide declarada em `docs/MATRIZ-TESTES.md` (muita
+  unidade, integração e adversarial no meio, E2E e visual no topo),
+  flaky zero: quarentena só com dono e prazo escritos na matriz, nunca
+  teste desligado em silêncio; dados de teste isolados, sintéticos e
+  limpos após a rodada; teste exploratório por sessão com charter
+  registrado na matriz quando a superfície de UI muda.
+- ESP-11 (superfície deste repositório): IDOR aqui é fuga da raiz autorizada: classe de teste central da suíte; corrida TOCTOU exercitada com descritor O_NOFOLLOW e symlink nunca seguido; exfiltração contida pela cerca, pelo teto de bytes e pela recusa de arquivo sensível.
+- ESP-13 Privacidade/LGPD/governança de IA Aplicada: sem telemetria, auditoria sem conteúdo e sem caminho em claro, retenção do registro sob controle do dono com permissão 0600, base legal como ausência de tratamento de dado pessoal em `PRIVACY.md`; governança de IA Aplicada: quem chama é agente não confiável e a raiz é decisão do dono, sem decisão automatizada sobre pessoa; Shadow AI inventariado como superfície: servidor MCP novo do operador entra pela mesma cerca, nunca por fora dela.
