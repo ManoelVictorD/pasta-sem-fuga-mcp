@@ -17,3 +17,27 @@ Nascimento em 20/12/2026. Cada auditor com veredito PASSA ou N/A por superfície
 ## Passada cética independente: 20/12/2026
 
 Tentativas de desprova: subida em componente do meio, absoluto, codificado, reservado com extensão, sensível dentro, symlink para fora e para dentro, troca por symlink após a checagem, sem raiz configurada. Todas recusadas pelos testes nomeados na matriz. Divergência aberta: nenhuma conhecida no nascimento.
+
+## Correção 2026-12-20 (AUD-04, classe F96)
+
+- HEAD base auditado: `6661b60554eab341b194b1ed43de8cbcb6804518`.
+- Erro provado na página viva pela auditoria especializada de 20/12/2026
+  05:30: axe serious `scrollable-region-focusable` (1 nó) no mobile-390.
+  O bloco `pre` de "Como usar" rola na horizontal (`overflow-x: auto`),
+  mas não era focável por teclado, então o fim do comando ficava
+  inalcançável para quem navega só com teclado.
+- Correção na causa, sem exceção de regra do axe: o `pre` virou região
+  rolável focável e nomeada (`tabindex="0"`, `role="region"`,
+  `aria-label="Comando de partida do servidor, região rolável"`), com
+  foco visível pelo `:focus-visible` de `docs/a11y-elevacao.css`.
+- Regressão nomeada pelo erro:
+  `tests/test_regressao_scrollable_region_focusable_2026_12_20.py`.
+- Re-verificação servindo `docs/` localmente nos 3 tamanhos (desktop
+  1440, tablet 768, mobile 390): axe zero violações, console zero,
+  overflow horizontal zero, screenshots olhados sem sobreposição, corte
+  ou fora de card. No mobile-390 o `pre` segue rolável (scrollWidth 422 >
+  clientWidth 306), recebe foco e rola com a seta do teclado
+  (scrollLeft 0 para 40). Suíte local completa verde.
+- Vereditos AUD-01 a AUD-09 (baseline A98 a A106) mantidos PASSA, com
+  AUD-04 re-provado depois da correção e AUD-09 refeito sobre a
+  evidência nova.
