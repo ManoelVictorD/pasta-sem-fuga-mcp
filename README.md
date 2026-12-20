@@ -1,5 +1,7 @@
 # pasta-sem-fuga-mcp
 
+![Demonstração da cerca do Pasta Sem Fuga MCP](tests/visual-baselines/desktop.png)
+
 Servidor MCP de arquivos confinado por construção, somente leitura: a pasta autorizada vira cerca de verdade, e o agente não lê fora dela.
 
 ![CI](https://github.com/ManoelVictorD/pasta-sem-fuga-mcp/actions/workflows/ci.yml/badge.svg)
