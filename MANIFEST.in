@@ -1,0 +1,2 @@
+include README.md LICENSE CHANGELOG.md
+recursive-include src/pasta_sem_fuga_mcp/data *.json

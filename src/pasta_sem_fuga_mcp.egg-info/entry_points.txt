@@ -1,0 +1,2 @@
+[console_scripts]
+pasta-sem-fuga-mcp = pasta_sem_fuga_mcp.__main__:main
