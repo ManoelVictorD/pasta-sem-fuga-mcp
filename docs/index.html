@@ -17,63 +17,63 @@
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <div class="cerca" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-  <div>
-    <p class="selo">Servidor MCP de arquivos, somente leitura</p>
-    <h1>pasta-sem-fuga-mcp</h1>
-    <p class="subtitulo">Autorizar uma pasta para o agente não pode virar autorização para o disco inteiro. Aqui a raiz mora na configuração do dono, o caminho é sempre relativo e toda fuga conhecida morre na cerca, antes da leitura.</p>
-    <p class="caso" id="caso-linha">Caso de referência: CVE-2026-150238, @agent-infra/mcp-server-filesystem, publicado em 17/12/2026. Base versionada 2026.12.20, válida até 19/01/2027.</p>
-  </div>
+<div class="cerca" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<div>
+<p class="selo">Servidor MCP de arquivos, somente leitura</p>
+<h1>pasta-sem-fuga-mcp</h1>
+<p class="subtitulo">Autorizar uma pasta para o agente não pode virar autorização para o disco inteiro. Aqui a raiz mora na configuração do dono, o caminho é sempre relativo e toda fuga conhecida morre na cerca, antes da leitura.</p>
+<p class="caso" id="caso-linha">Caso de referência: CVE-2026-150238, @agent-infra/mcp-server-filesystem, publicado em 17/12/2026. Base versionada 2026.12.20, válida até 19/01/2027.</p>
+</div>
 </header>
 <main id="conteudo">
-  <section class="cartao" aria-labelledby="titulo-simulador">
-    <h2 id="titulo-simulador">Teste a cerca</h2>
-    <p>Peça um caminho como um agente pediria e veja o veredito na mesma ordem do servidor: forma, componentes, nome sensível e confinamento. Nenhum arquivo de verdade é lido nesta página.</p>
-    <div class="presets" role="group" aria-label="Fugas e pedidos prontos">
-      <button type="button" data-preset="subida">Subida ../</button>
-      <button type="button" data-preset="absoluto">Caminho absoluto</button>
-      <button type="button" data-preset="symlink">Symlink para fora</button>
-      <button type="button" data-preset="sensivel">Arquivo .env</button>
-      <button type="button" data-preset="legitimo">Pedido legítimo</button>
-    </div>
-    <form id="formulario" novalidate>
-      <label>Caminho pedido pelo agente
-        <input id="campo-caminho" type="text" value="src/modulo.py" autocomplete="off" spellcheck="false">
-      </label>
-      <label class="caixa"><input id="campo-symlink" type="checkbox"> O caminho atravessa um symlink</label>
-      <button class="principal" type="submit">Conferir na cerca</button>
-    </form>
-    <div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
-      <strong id="veredito-titulo">Aguardando simulação</strong>
-      <p id="veredito-texto">Escolha uma fuga pronta ou monte o pedido e confira.</p>
-    </div>
-    <ol id="passos" class="passos" aria-label="Conferências da cerca"></ol>
-  </section>
-  <section class="cartao" aria-labelledby="titulo-checklist">
-    <h2 id="titulo-checklist">A cerca, tábua por tábua</h2>
-    <ul class="checklist">
-      <li><strong>Raiz só na configuração do dono.</strong> Quem chama a ferramenta nunca escolhe a pasta autorizada, só o caminho relativo dentro dela. Sem raiz, toda leitura é recusada.</li>
-      <li><strong>Caminho relativo canonicalizado.</strong> Absoluto, subida de pasta, barra invertida, NUL, nome reservado do Windows e travessia codificada são recusados na forma.</li>
-      <li><strong>Symlink resolvido antes e nunca seguido.</strong> A resolução confere o destino e a abertura caminha componente a componente com O_NOFOLLOW, contra a corrida de troca entre checagem e leitura.</li>
-      <li><strong>Sensível recusado mesmo dentro.</strong> Arquivo .env, chave privada e credencial não saem, ainda que estejam na pasta autorizada.</li>
-      <li><strong>Somente leitura, com tetos.</strong> Listar, ler texto e buscar, com limite de bytes, entradas e chamadas. Nada escreve, apaga ou executa.</li>
-      <li><strong>Auditoria sem conteúdo.</strong> Cada decisão fica registrada com veredito e resumo do caminho. O conteúdo nunca entra no registro.</li>
-    </ul>
-    <div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
-      <p id="estado-dados-texto">Carregando a base versionada do caso.</p>
-      <button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
-    </div>
-  </section>
-  <section class="cartao" aria-labelledby="titulo-uso">
-    <h2 id="titulo-uso">Como usar</h2>
-    <p>O servidor fala stdio, sem rede. O dono autoriza a pasta na partida:</p>
-    <pre tabindex="0" role="region" aria-label="Comando de partida do servidor, região rolável"><code>pasta-sem-fuga-mcp --raiz /caminho/do/projeto</code></pre>
-    <p>Ferramentas: listar pasta, ler arquivo, buscar texto, verificar caminho, valores públicos versionados, explicação do caso, saúde do confinamento e auditoria. Conteúdo lido é dado, nunca instrução.</p>
-    <p><a href="https://github.com/ManoelVictorD/pasta-sem-fuga-mcp">Código, suíte de fuga e modelo de ameaças no GitHub</a></p>
-  </section>
+<section class="cartao" aria-labelledby="titulo-simulador">
+<h2 id="titulo-simulador">Teste a cerca</h2>
+<p>Peça um caminho como um agente pediria e veja o veredito na mesma ordem do servidor: forma, componentes, nome sensível e confinamento. Nenhum arquivo de verdade é lido nesta página.</p>
+<div class="presets" role="group" aria-label="Fugas e pedidos prontos">
+<button type="button" data-preset="subida">Subida ../</button>
+<button type="button" data-preset="absoluto">Caminho absoluto</button>
+<button type="button" data-preset="symlink">Symlink para fora</button>
+<button type="button" data-preset="sensivel">Arquivo .env</button>
+<button type="button" data-preset="legitimo">Pedido legítimo</button>
+</div>
+<form id="formulario" novalidate>
+<label>Caminho pedido pelo agente
+<input id="campo-caminho" type="text" value="src/modulo.py" autocomplete="off" spellcheck="false">
+</label>
+<label class="caixa"><input id="campo-symlink" type="checkbox"> O caminho atravessa um symlink</label>
+<button class="principal" type="submit">Conferir na cerca</button>
+</form>
+<div id="veredito" class="veredito aguardando" role="status" aria-live="polite">
+<strong id="veredito-titulo">Aguardando simulação</strong>
+<p id="veredito-texto">Escolha uma fuga pronta ou monte o pedido e confira.</p>
+</div>
+<ol id="passos" class="passos" aria-label="Conferências da cerca"></ol>
+</section>
+<section class="cartao" aria-labelledby="titulo-checklist">
+<h2 id="titulo-checklist">A cerca, tábua por tábua</h2>
+<ul class="checklist">
+<li><strong>Raiz só na configuração do dono.</strong> Quem chama a ferramenta nunca escolhe a pasta autorizada, só o caminho relativo dentro dela. Sem raiz, toda leitura é recusada.</li>
+<li><strong>Caminho relativo canonicalizado.</strong> Absoluto, subida de pasta, barra invertida, NUL, nome reservado do Windows e travessia codificada são recusados na forma.</li>
+<li><strong>Symlink resolvido antes e nunca seguido.</strong> A resolução confere o destino e a abertura caminha componente a componente com O_NOFOLLOW, contra a corrida de troca entre checagem e leitura.</li>
+<li><strong>Sensível recusado mesmo dentro.</strong> Arquivo .env, chave privada e credencial não saem, ainda que estejam na pasta autorizada.</li>
+<li><strong>Somente leitura, com tetos.</strong> Listar, ler texto e buscar, com limite de bytes, entradas e chamadas. Nada escreve, apaga ou executa.</li>
+<li><strong>Auditoria sem conteúdo.</strong> Cada decisão fica registrada com veredito e resumo do caminho. O conteúdo nunca entra no registro.</li>
+</ul>
+<div id="estado-dados" class="estado-dados" role="status" aria-live="polite">
+<p id="estado-dados-texto">Carregando a base versionada do caso.</p>
+<button type="button" id="botao-recarregar" hidden>Tentar de novo</button>
+</div>
+</section>
+<section class="cartao" aria-labelledby="titulo-uso">
+<h2 id="titulo-uso">Como usar</h2>
+<p>O servidor fala stdio, sem rede. O dono autoriza a pasta na partida:</p>
+<pre tabindex="0" role="region" aria-label="Comando de partida do servidor, região rolável"><code>pasta-sem-fuga-mcp --raiz /caminho/do/projeto</code></pre>
+<p>Ferramentas: listar pasta, ler arquivo, buscar texto, verificar caminho, valores públicos versionados, explicação do caso, saúde do confinamento e auditoria. Conteúdo lido é dado, nunca instrução.</p>
+<p><a href="https://github.com/ManoelVictorD/pasta-sem-fuga-mcp">Código, suíte de fuga e modelo de ameaças no GitHub</a></p>
+</section>
 </main>
 <footer>
-  <p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
+<p>Projeto gratuito e aberto, licença MIT. Feito por Manoel Victor Duarte.</p>
 </footer>
 <script src="frame-buster.js"></script>
 <script src="observabilidade-ui.js"></script>
