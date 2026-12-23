@@ -127,3 +127,7 @@ só por superfície inexistente, conferido ao vivo nesta passada.
   runbook; tracing distribuído é N/A sem serviço próprio em rede e
   log estruturado vale onde há serviço, sem dado pessoal.
 - ESP-21 Dados, ML e IA Aplicada: aplicado: cartão de modelo em `docs/MODEL-CARD.md` e cartão do conjunto de dados em `docs/DATASET-CARD.md`; avaliação dourada e adversarial no CI, precisão medida pela suíte, viés e deriva declarados, saída tratada como não confiável, alternativa sem automação e humano decidindo. Avaliação humana amostral com rubrica e avaliador independente declarada nos cartões.
+
+## Veredito ESP-20 em 2026-12-23 (frente RUNBOOK-B)
+
+ESP-20 PASSA em 2026-12-23: runbook MCP generico identico ao do somente-leitura-mcp substituido por roteiro especifico do pasta-sem-fuga-mcp, preservando taxa de queima, observabilidade local e SLO p95 de 300 ms, e somando sintomas de fuga e symlink, comandos reais check_frescor.py, update_caso.py e verificar-atestacao.sh e a variavel PASTA_SEM_FUGA_AUDITORIA. Evidencia: docs/RUNBOOK.md neste commit e CI do HEAD.

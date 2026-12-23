@@ -1,60 +1,114 @@
-# Runbook de operação: pasta-sem-fuga-mcp
+# Runbook de operacao: pasta-sem-fuga-mcp
 
-Superfície operada: servidor MCP local por stdio e demonstração estática. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Superficie operada: servidor MCP local por stdio, entrada
+python -m pasta_sem_fuga_mcp ou comando pasta-sem-fuga-mcp, e
+demonstracao estatica no GitHub Pages
+(https://manoelvictord.github.io/pasta-sem-fuga-mcp/). As raizes
+autorizadas vivem so na configuracao do dono. Ferramentas em
+src/pasta_sem_fuga_mcp/tools.py: listar, ler, buscar, verificar,
+consultar_valor_publico, explicar_caso, saude e consultar_auditoria.
+O confinamento fica em src/pasta_sem_fuga_mcp/confinamento.py: caminho
+relativo canonicalizado, symlink resolvido antes da conferencia e
+nunca seguido. A auditoria registra sem conteudo de arquivo, com
+caminho opcional na variavel PASTA_SEM_FUGA_AUDITORIA. O caso de
+referencia e o CVE-2026-150238, em src/pasta_sem_fuga_mcp/data/caso.json.
 
-## Sinais
+## Sintomas
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+- Leitura ou listagem fora da raiz autorizada retornando conteudo.
+  Trate como critico e pare o servidor no cliente MCP na hora.
+- Symlink legitimo dentro da raiz sendo recusado, ou arquivo comum
+  dentro do teto recusado como fuga.
+- Ferramenta saude acusando raiz nao configurada ou base do caso
+  vencida, e o workflow de frescor falhando.
+- Auditoria contendo trecho de arquivo lido. Auditoria e sem conteudo
+  por desenho, entao isso e vazamento.
+- Demonstracao fora do ar, ou mostrando caso diferente do pacote.
 
-## Alerta por taxa de queima
+## Diagnostico com comandos do repo
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa_de_queima.py`:
+```bash
+python3 -m pip install -e ".[dev]"
+python -c "import pasta_sem_fuga_mcp"
+python scripts/check_frescor.py
+python scripts/check_data.py
+python scripts/taxa_de_queima.py --help
+python -m pytest -q
+curl -I https://manoelvictord.github.io/pasta-sem-fuga-mcp/
+```
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+- Fuga suspeita: reproduza somente com pasta de teste descartavel e
+  symlink apontando para fora dela. Nunca teste fuga contra pasta real
+  com dado pessoal para provar o defeito.
+- Recusa indevida: confira com a ferramenta verificar o caminho
+  relativo exato e a raiz configurada. Caminho absoluto vindo do
+  agente e recusado por desenho, nao e defeito.
+- Sinais no ar: workflow de uptime de hora em hora abre issue de
+  alerta e a issue so fecha com recuperacao verificada, nunca por
+  silencio. Na interface, window.__observabilidadeUi guarda erros,
+  quadros longos e Core Web Vitals do aparelho, sem enviar nada para
+  fora. Painel de operacao: aba Actions, issue de alerta do uptime e
+  pagina de releases. Custo de observabilidade zero e declarado:
+  GitHub Actions, GitHub Pages e o registro local da interface.
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+## Mitigacao
 
-## Recuperação
+- Fuga confirmada: desligue o servidor no cliente MCP, preserve o
+  arquivo de auditoria sem editar, siga INCIDENT-RESPONSE.md e so
+  volte com correcao em confinamento.py mais teste de regressao com
+  symlink, caminho com .. e caminho absoluto.
+- Raiz errada na configuracao do dono: corrija a configuracao e
+  reinicie o servidor. Raiz nao muda por pedido do agente em tempo de
+  execucao, e nenhuma ferramenta aceita raiz nova.
+- Base do caso vencida: atualize com python scripts/update_caso.py,
+  confira fonte e validade, rode python scripts/sync_demo_data.py e
+  publique pacote e demonstracao juntos.
+- Auditoria com conteudo: pare de compartilhar o arquivo, trate como
+  dado exposto e corrija src/pasta_sem_fuga_mcp/auditoria.py com teste
+  provando registro sem conteudo.
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+## Rollback
 
-## Postmortem sem culpa
+Servidor local sem migracao e sem estado externo: voltar e instalar a
+versao anterior do pacote ou do commit e subir de novo, com as mesmas
+raizes autorizadas. Demonstracao volta com o commit anterior no
+Pages, e a base do caso volta junto, com a validade dela, conforme
+docs/ROLLBACK.md. Rollback nunca reabre leitura que a versao nova
+passou a recusar por seguranca: se a recusa e a correcao, ela fica.
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
+## Subida e verificacao de saude
 
-## Métricas por tipo de superfície
+Saude exige pytest verde e os scripts de frescor e dados passando,
+ferramenta saude respondendo com raizes e validade, leitura legitima
+dentro da raiz de teste funcionando, symlink para fora recusado e
+demonstracao em HTTP 200 com console silencioso. Atestacao de release
+se confere com scripts/verificar-atestacao.sh.
 
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+## Limiares do SLO
+
+docs/SLO.md fixa veredito da cerca e leitura legitima com alvo p95
+abaixo de 300 ms em conferencia local sem rede, e demonstracao com
+objetivo de 99% das verificacoes horarias no mes, orcamento de erro
+de 1%. Alerta por taxa de queima em janelas multiplas, calculado por
+scripts/taxa_de_queima.py: queima de 6 ou mais em 24 h com 1 h e
+incidente na mesma passada; 3 ou mais em 72 h com 6 h e correcao
+priorizada; 1 ou mais em 30 dias com 72 h revisa o orcamento. A
+janela longa prova o gasto relevante e a curta prova que ele continua.
+Fuga de leitura nao entra nessa conta: e incidente de seguranca
+imediato, mesmo com uptime perfeito.
+
+## Metricas por tipo de superficie
+
+Servidor local por stdio nao tem rota nem fila: metrica de servidor
+em rede seria inventada. Valem uptime da demonstracao, CI do HEAD,
+Core Web Vitals locais e a auditoria sem conteudo. Tracing distribuido
+e superficie inexistente sem servico proprio em rede.
+
+## Escalacao e contato
+
+Dono: ManoelVictorD. Recusa indevida ou duvida de uso entra por issue
+com o template do repo (SUPPORT.md), sem caminho real nem conteudo de
+arquivo no relato. Suspeita de leitura indevida segue o relato privado
+do SECURITY.md e INCIDENT-RESPONSE.md. Pos-incidente sem culpa: linha
+do tempo, impacto, causa raiz, o que a deteccao pegou e o que nao
+pegou, correcao com dono e prazo, e a licao virando teste.
