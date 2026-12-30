@@ -32,11 +32,7 @@ def test_pares_busca_cobertos_e_falha_fechada():
                 else:
                     with pytest.raises(ValidationError):
                         PedidoBusca(termo=termo, caminho=caminho, raiz=raiz)
-    esperado = sum(
-        len(dominios[i]) * len(dominios[j])
-        for i in range(3)
-        for j in range(i + 1, 3)
-    )
+    esperado = sum(len(dominios[i]) * len(dominios[j]) for i in range(3) for j in range(i + 1, 3))
     assert len(pares) == esperado
 
 
