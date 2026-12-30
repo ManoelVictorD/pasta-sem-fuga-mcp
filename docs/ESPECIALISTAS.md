@@ -135,3 +135,18 @@ ESP-20 PASSA em 2026-12-23: runbook MCP generico identico ao do somente-leitura-
 ## ESP-01 Produto: passada de 26/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `e3c0f2cd330f60e9244e9dcefb4b6ab42f3f425f` e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 26/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com importância, evidência, teste do quadrante importante sem evidência e decisão registrada, e mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada ESP-08 a ESP-14 de 2026-12-30 (13:30, frente A, práticas A196)
+
+Base relida no remoto antes da edição: `4ccb59118f638cc202c810f780ef1f8da4ea8b48`. ESP-10 PASSA em `docs/SLO.md`: calibração da queima com janela
+curta confirmando a longa e registro de precisão, cobertura,
+detecção e rearme. ESP-12 PASSA em `SECURITY.md` com causa raiz da
+dependência vulnerável removida e varredura de superfície das
+demais. ESP-13 PASSA em `PRIVACY.md` sobre caminhos e auditoria
+após desconectar o agente. ESP-14 PASSA em
+`tests/test_pares_a196.py`, pares de termo, caminho e raiz com
+falha fechada nas combinações inválidas. ESP-08 N/A: servidor MCP
+local sem aplicativo desktop para macOS. ESP-09 N/A: sem
+dispositivo ou firmware. ESP-11 N/A: transporte somente stdio,
+sem rota HTTP para adulterar método, conferido em `server.py`.
+Sem declaração de conformidade integral da frota.
