@@ -28,3 +28,13 @@ queima lenta vira tarefa, nunca o contrário. Cada disparo registra
 precisão, cobertura, tempo de detecção e tempo de rearme, e a
 rotação de especialistas relê essas medidas antes de mexer em
 limiar.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Pessoa chamada apenas diante de leitura fora da pasta autorizada
+comprovada ou demonstracao publicada ensinando configuracao que
+abre a cerca, havendo acao imediata (fechar a raiz, reverter a
+versao, retirar a pagina) e instalacao exposta naquele momento.
+Recusa de fuga registrada em auditoria nao chama ninguem: e o
+comportamento esperado, e transformar protecao funcionando em
+chamado treinaria a equipe a desligar o aviso.

@@ -150,3 +150,25 @@ local sem aplicativo desktop para macOS. ESP-09 N/A: sem
 dispositivo ou firmware. ESP-11 N/A: transporte somente stdio,
 sem rota HTTP para adulterar método, conferido em `server.py`.
 Sem declaração de conformidade integral da frota.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Se a cerca falha, o agente le o que nao devia: documento pessoal,
+segredo, pasta vizinha inteira. Este servidor MCP existe para a
+pasta autorizada ser limite de verdade, somente leitura. Matriz:
+
+| Pratica | Veredito | Evidencia |
+| --- | --- | --- |
+| ESP-15 imagem responsiva | N/A | busca por img, picture, fundo raster e new Image sem imagem de conteudo; captura da demonstracao vive no README |
+| ESP-16 titulo por vista | PASSA | docs/index.html intitula a cerca da pasta que o agente pode ler; pagina unica |
+| ESP-17 excecao nao ignorada | PASSA | arquivo que foge da cerca fora da busca com justificativa no lugar; check-links idem |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com raizes e auditoria sem valor real; protecao de .env no .gitignore |
+| ESP-19 revisao de dependencia | PASSA | dependency review so em pull_request, fail-on-severity high, action fixada por SHA |
+| ESP-20 alerta acionavel | PASSA | criterio de chamado proprio em docs/SLO.md para a demonstracao e o servidor |
+| ESP-21 esquema de dados de modelo | N/A | sem treino, inferencia ou biblioteca de modelo; confinamento e regra de caminho |
+
+A variavel que abre a cerca e justamente a que nao pode vir com
+exemplo preenchido apontando para pasta real de ninguem: o exemplo
+nomeia e explica, o valor fica com quem instala. Recusa de fuga
+durante a busca nao e erro escondido, e a cerca trabalhando, e a
+justificativa ficou escrita onde a captura acontece.

@@ -116,6 +116,7 @@ def buscar(termo: str, caminho: str = ".", raiz: int = 0) -> str:
                     try:
                         dados, _ = ler_arquivo(base, relativo, teto=65_536)
                     except FugaRecusada:
+                        # Arquivo fora da cerca fica fora da busca.
                         continue
                     for numero, linha in enumerate(dados.decode("utf-8", errors="ignore").splitlines(), 1):
                         if pedido.termo.lower() in linha.lower():
